@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chat App - Web Interface</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <div class="status-indicator" id="statusIndicator"></div>
+            <h1>🤖 AI Chat App</h1>
+            <div class="subtitle">Powered by Ollama</div>
+
+            <div class="controls">
+                <button class="btn" onclick="clearChat()">🗑️ Clear</button>
+                <button class="btn" onclick="exportHistory()">💾 Export</button>
+                <button class="btn" onclick="showHelp()">❓ Help</button>
+                <button class="btn" onclick="newSession()">🆕 New Chat</button>
+            </div>
+
+            <div class="personality-selector">
+                <select id="personalitySelect" onchange="changePersonality()">
+                    <option value="general">AI-chan (General)</option>
+                    <option value="dumb">Dumb-chan (Playful)</option>
+                    <option value="smart">Smart-chan (Intelligent)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="message system">
+                <div class="message-content">
+                    Welcome to AI Chat App! 🎉<br>
+                    Choose a personality above and start chatting. Type /help for commands.
+                </div>
+            </div>
+        </div>
+
+        <div class="typing-indicator" id="typingIndicator">
+            AI is typing...
+        </div>
+
+        <div class="chat-input-container">
+            <form class="chat-input-form" onsubmit="sendMessage(event)">
+                <input type="text" class="chat-input" id="messageInput" placeholder="Type your message here..."
+                    autocomplete="off" maxlength="1000">
+                <button type="submit" class="send-btn" id="sendBtn">Send</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/scripts.js"></script>
+</body>
+
+</html>
